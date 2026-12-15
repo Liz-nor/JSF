@@ -51,7 +51,7 @@ function AboutPage() {
         <h2>Thanks for stopping by. We hope you enjoy exploring our store!</h2>
         <Link
           to="/"
-          className="bg-black text-white px-8 py-3 rounded-lg font-semibold transition hover:bg-gray-800"
+          className="bg-gold text-midnight px-8 py-3 rounded-lg font-semibold transition hover:bg-champagne"
         >
           Start Shopping
         </Link>

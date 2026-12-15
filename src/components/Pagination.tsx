@@ -19,7 +19,7 @@ function Pagination({
   return (
     <div className="flex justify-center items-center my-4">
       <button
-        className="rounded-lg text-white px-4 py-2 m-2 bg-blue-500 hover:bg-blue-600"
+        className="rounded-lg text-midnight font-semibold px-4 py-2 m-2 bg-gold hover:bg-champagne cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
         onClick={handlePreviousPage}
         disabled={currentPage === 1}
       >
@@ -29,7 +29,7 @@ function Pagination({
         Page {currentPage} of {totalPages}
       </span>
       <button
-        className="rounded-lg text-white px-4 py-2 m-2 bg-blue-500 hover:bg-blue-600"
+        className="rounded-lg text-midnight font-semibold px-4 py-2 m-2 bg-gold hover:bg-champagne cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
         onClick={handleNextPage}
         disabled={currentPage === totalPages}
       >

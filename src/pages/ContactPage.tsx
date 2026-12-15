@@ -76,14 +76,14 @@ function ContactPage() {
   };
 
   const fieldClass = (field: keyof ContactFormValues) =>
-    `border border-lg w-full p-2 text-white ${errors[field] ? 'border-red-500' : ''}`;
+    `border rounded-md w-full p-2 bg-midnight text-porcelain focus:outline-none focus:border-gold ${errors[field] ? 'border-red-400' : ''}`;
 
   return (
     <div className="flex flex-col items-center justify-center min-h-screen">
       <h2 className="text-2xl font-bold mb-2">Contact Us</h2>
       <p className="mb-4">Get in touch with us here.</p>
       <form
-        className="flex flex-col border rounded-lg w-full max-w-md gap-4 p-4 bg-gray-800 text-white"
+        className="flex flex-col border rounded-lg w-full max-w-md gap-4 p-4 bg-deep-slate text-mist"
         onSubmit={handleSubmit}
         noValidate
       >
@@ -180,14 +180,14 @@ function ContactPage() {
         </div>
 
         <button
-          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 hover:cursor-pointer"
+          className="bg-gold text-midnight font-semibold px-4 py-2 rounded hover:bg-champagne hover:cursor-pointer"
           type="submit"
         >
           Send
         </button>
 
         {submitted && (
-          <p role="status" className="text-green-400">
+          <p role="status" className="text-champagne">
             Message sent successfully!
           </p>
         )}

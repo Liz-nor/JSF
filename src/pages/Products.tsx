@@ -3,7 +3,8 @@ import { Link } from '@tanstack/react-router';
 import Pagination from '../components/Pagination';
 import TagsFilter from '../components/TagsFilter';
 import SearchBar from '../components/SearchBar';
-import { Heart, ShoppingCart } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
+import { FavoriteButton } from '../components/SetFavorite';
 import {
   fetchProducts,
   getErrorMessage,
@@ -115,9 +116,9 @@ export function Products() {
 
             return (
               <Fragment key={product.id}>
-                <li className="relative border rounded-lg bg-white shadow-sm text-gray-800 transition duration-300 overflow-hidden">
+                <li className="relative border rounded-lg bg-deep-slate shadow-sm text-mist transform transition duration-300 hover:scale-105 overflow-hidden">
                   {hasDiscount(product) && (
-                    <p className="absolute top-0 right-2 z-10 bg-green-600 text-white text-xs font-bold px-2 py-1 [clip-path:polygon(0_0,90%_0,100%_50%,90%_100%,0_100%,10%_50%)] shadow-md">
+                    <p className="absolute top-0 right-2 z-10 bg-gold text-midnight text-xs font-bold px-2 py-1 [clip-path:polygon(0_0,90%_0,100%_50%,90%_100%,0_100%,10%_50%)] shadow-md">
                       -{getDiscountPercent(product)}%
                     </p>
                   )}
@@ -135,31 +136,31 @@ export function Products() {
                       <h3 className="font-bold text-xl text-sm line-clamp-1">
                         {product.title}
                       </h3>
-                      <p className="text-xs text-gray-600 line-clamp-1">
+                      <p className="text-xs text-mist line-clamp-1">
                         {product.description}
                       </p>
 
                       {hasDiscount(product) ? (
                         <div className="flex flex-col items-baseline gap-2 my-4">
-                          <span className="text-red-500 font-semibold text-lg">
+                          <span className="text-champagne font-semibold text-lg">
                             kr {product.discountedPrice.toFixed(2)},-
                           </span>
-                          <span className="text-gray-500 line-through text-sm">
+                          <span className="text-mist/70 line-through text-sm">
                             kr {product.price.toFixed(2)},-
                           </span>
                         </div>
                       ) : (
-                        <span className="font-semibold my-4 flex-1 text-lg">
+                        <span className="font-semibold my-4 flex-1 text-lg text-porcelain">
                           kr {product.price.toFixed(2)},-
                         </span>
                       )}
                       <p
-                        className="text-sm text-yellow-600"
+                        className="text-sm text-gold"
                         aria-label={`Rating: ${product.rating} out of 5`}
                       >
                         {'★'.repeat(Math.round(product.rating))}
                         {'☆'.repeat(5 - Math.round(product.rating))}
-                        <span className="ml-1 text-xs text-gray-500">
+                        <span className="ml-1 text-xs text-mist">
                           {product.rating}
                         </span>
                       </p>
@@ -167,7 +168,7 @@ export function Products() {
                         {product.tags.map((tag) => (
                           <span
                             key={tag}
-                            className="text-xs bg-gray-100 text-gray-600 px-2 py-0.5 rounded-full"
+                            className="text-xs bg-midnight text-mist px-2 py-0.5 rounded-full"
                           >
                             {tag}
                           </span>
@@ -176,13 +177,10 @@ export function Products() {
                     </div>
                   </Link>
                   <div className="absolute top-2 left-2 z-10 flex gap-2">
-                    <button
-                      type="button"
-                      className="bg-white rounded-full p-1.5 shadow-md cursor-pointer transition duration-300 hover:scale-110"
-                      aria-label={`Add ${product.title} to wishlist`}
-                    >
-                      <Heart className="w-5 h-5" />
-                    </button>
+                    <FavoriteButton
+                      productId={product.id}
+                      label={product.title}
+                    />
                     <button
                       type="button"
                       onClick={() => {
@@ -194,7 +192,7 @@ export function Products() {
                         });
                         showToast(`${product.title} added to cart`);
                       }}
-                      className="bg-white rounded-full p-1.5 shadow-md cursor-pointer transition duration-300 hover:scale-110"
+                      className="bg-midnight/80 text-porcelain hover:text-champagne rounded-full p-1.5 shadow-md cursor-pointer transition duration-300 hover:scale-110"
                       aria-label={`Add ${product.title} to cart`}
                     >
                       <ShoppingCart className="w-5 h-5" />
@@ -236,7 +234,7 @@ export function Products() {
           })}
         </ul>
       ) : (
-        <p className="text-center py-8 text-gray-500">
+        <p className="text-center py-8 text-mist">
           {products.length === 0
             ? 'No products available right now.'
             : 'No products match your search or filter.'}

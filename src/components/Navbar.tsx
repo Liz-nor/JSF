@@ -6,7 +6,7 @@ const Navbar = () => {
   const [hamburgerOpen, setHamburgerOpen] = useState(false);
 
   return (
-    <nav className="text-center relative">
+    <nav className="text-center relative text-porcelain [&_a:hover]:text-champagne">
       <div className="flex justify-end md:hidden">
         <Hamburger toggle={setHamburgerOpen} toggled={hamburgerOpen} />
       </div>

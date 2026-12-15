@@ -10,7 +10,7 @@ export function LoadingSpinner({ label = 'Loading...' }: LoadingSpinnerProps) {
     <div
       role="status"
       aria-live="polite"
-      className="flex flex-col items-center justify-center gap-3 py-16 text-gray-500"
+      className="flex flex-col items-center justify-center gap-3 py-16 text-mist"
     >
       <Loader2 className="w-8 h-8 animate-spin" aria-hidden="true" />
       <p>{label}</p>
@@ -34,17 +34,17 @@ export function ErrorMessage({
   return (
     <div
       role="alert"
-      className="max-w-md mx-auto my-12 flex flex-col items-center gap-3 text-center border border-red-200 bg-red-50 rounded-lg p-6 text-gray-800"
+      className="max-w-md mx-auto my-12 flex flex-col items-center gap-3 text-center border border-red-400/40 bg-deep-slate rounded-lg p-6 text-mist"
     >
-      <AlertTriangle className="w-8 h-8 text-red-600" aria-hidden="true" />
+      <AlertTriangle className="w-8 h-8 text-red-400" aria-hidden="true" />
       <h2 className="text-xl font-semibold">{title}</h2>
-      <p className="text-gray-600">{message}</p>
+      <p className="text-mist">{message}</p>
       <div className="flex gap-3 mt-2">
         {onRetry && (
           <button
             type="button"
             onClick={onRetry}
-            className="bg-black text-white px-5 py-2 rounded-lg font-semibold transition hover:bg-gray-800 hover:cursor-pointer"
+            className="bg-gold text-midnight px-5 py-2 rounded-lg font-semibold transition hover:bg-champagne hover:cursor-pointer"
           >
             Try again
           </button>
@@ -52,7 +52,7 @@ export function ErrorMessage({
         {showHomeLink && (
           <Link
             to="/"
-            className="px-5 py-2 rounded-lg font-semibold border border-gray-300 text-gray-800 transition hover:bg-gray-100"
+            className="px-5 py-2 rounded-lg font-semibold border border-mist text-porcelain transition hover:border-champagne hover:text-champagne"
           >
             Back to products
           </Link>

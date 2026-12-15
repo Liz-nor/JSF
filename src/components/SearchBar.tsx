@@ -8,7 +8,7 @@ function SearchBar({ onSearch }: SearchBarProps) {
 
   return (
     <input
-      className="border rounded-lg p-2 w-full"
+      className="border rounded-lg p-2 w-full bg-deep-slate text-porcelain placeholder:text-mist focus:outline-none focus:border-gold"
       type="text"
       value={searchTerm}
       onChange={(e) => {

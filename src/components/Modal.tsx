@@ -38,14 +38,17 @@ export const Modal: React.FC<ModalProps> = ({
     >
       <div
         ref={modalRef}
-        className="w-full max-w-md rounded-lg bg-white p-6 shadow-xl"
+        className="w-full max-w-md rounded-lg border bg-deep-slate text-mist p-6 shadow-xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between pb-4">
           {title && (
-            <h3 className="text-black text-lg font-semibold">{title}</h3>
+            <h3 className="text-porcelain text-lg font-semibold">{title}</h3>
           )}
-          <button onClick={onClose} className="text-black hover:text-gray-700">
+          <button
+            onClick={onClose}
+            className="text-mist hover:text-champagne cursor-pointer"
+          >
             ✕
           </button>
         </div>

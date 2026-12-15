@@ -20,7 +20,7 @@ function CheckoutSuccessPage() {
       <p className="text-center mb-4">Thank you for your purchase.</p>
       <button
         type="button"
-        className="mt-2 w-full bg-black text-white px-8 py-3 rounded-lg font-semibold transition hover:bg-gray-800 cursor-pointer"
+        className="mt-2 w-full bg-gold text-midnight px-8 py-3 rounded-lg font-semibold transition hover:bg-champagne cursor-pointer"
         onClick={() => navigate({ to: '/' })}
       >
         Continue Shopping
@@ -32,8 +32,8 @@ function CheckoutSuccessPage() {
           onClose={() => setIsOpen(false)}
           title="Order Successful!"
         >
-          <p className="text-black">Thank you for your purchase.</p>
-          <p className="text-black">Your order has been successfully placed.</p>
+          <p>Thank you for your purchase.</p>
+          <p>Your order has been successfully placed.</p>
         </Modal>
       )}
     </div>

@@ -2,7 +2,7 @@
 
 .active-link {
   font-weight: bold;
-  color: cyan;
+  color: var(--color-gold);
   text-decoration: none;
 }
 

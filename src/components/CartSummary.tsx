@@ -14,7 +14,7 @@ function CartSummary() {
   }
 
   return (
-    <div className="mt-6 border rounded-lg bg-white p-4 shadow-sm text-gray-800 flex flex-col gap-2">
+    <div className="mt-6 border rounded-lg bg-deep-slate p-4 shadow-sm text-mist flex flex-col gap-2">
       <h3 className="text-lg font-bold">Checkout Summary</h3>
       <p className="flex justify-between">
         Items in cart: <strong>{totalItems}</strong>

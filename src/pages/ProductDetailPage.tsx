@@ -122,18 +122,18 @@ function ProductDetailPage() {
   );
 
   return (
-    <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-10 text-gray-800">
+    <div className="max-w-7xl mx-auto px-4 py-6 flex flex-col gap-10 text-mist">
       <Link
         to="/"
-        className="self-start text-sm text-gray-600 hover:text-black transition"
+        className="self-start text-sm text-mist hover:text-champagne transition"
       >
         &larr; Back to products
       </Link>
 
       <article className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <div className="relative rounded-lg overflow-hidden border shadow-sm bg-white">
+        <div className="relative rounded-lg overflow-hidden border shadow-sm bg-deep-slate">
           {hasDiscount && (
-            <p className="absolute top-0 right-2 z-10 bg-green-600 text-white text-sm font-bold px-3 py-1 [clip-path:polygon(0_0,90%_0,100%_50%,90%_100%,0_100%,10%_50%)] shadow-md">
+            <p className="absolute top-0 right-2 z-10 bg-gold text-midnight text-sm font-bold px-3 py-1 [clip-path:polygon(0_0,90%_0,100%_50%,90%_100%,0_100%,10%_50%)] shadow-md">
               -{discountPercent}%
             </p>
           )}
@@ -146,37 +146,37 @@ function ProductDetailPage() {
 
         <div className="flex flex-col gap-4">
           <h2 className="text-left text-3xl md:text-4xl">{product.title}</h2>
-          <p className="text-sm text-yellow-600">
+          <p className="text-sm text-gold">
             {'★'.repeat(Math.round(product.rating))}
             {'☆'.repeat(5 - Math.round(product.rating))}
-            <span className="ml-2 text-gray-500">
+            <span className="ml-2 text-mist">
               {product.rating} / 5 ({product.reviews.length} reviews)
             </span>
           </p>
 
           {hasDiscount ? (
             <div className="flex items-baseline gap-3">
-              <span className="text-red-500 font-semibold text-2xl">
+              <span className="text-champagne font-semibold text-2xl">
                 kr {product.discountedPrice.toFixed(2)},-
               </span>
-              <span className="text-gray-500 line-through">
+              <span className="text-mist/70 line-through">
                 kr {product.price.toFixed(2)},-
               </span>
             </div>
           ) : (
-            <span className="font-semibold text-2xl">
+            <span className="font-semibold text-2xl text-porcelain">
               kr {product.price.toFixed(2)},-
             </span>
           )}
 
-          <p className="text-gray-600 leading-relaxed">{product.description}</p>
+          <p className="text-mist leading-relaxed">{product.description}</p>
 
           {product.tags.length > 0 && (
             <div className="flex flex-wrap gap-2">
               {product.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="text-xs bg-gray-100 text-gray-600 px-3 py-1 rounded-full"
+                  className="text-xs bg-deep-slate text-mist px-3 py-1 rounded-full"
                 >
                   {tag}
                 </span>
@@ -187,7 +187,7 @@ function ProductDetailPage() {
           <button
             type="button"
             aria-label="Add to cart"
-            className={`mt-2 w-full sm:w-auto sm:self-start text-white px-8 py-3 rounded-lg font-semibold transition hover:cursor-pointer ${justAdded ? 'bg-green-600' : 'bg-black hover:bg-gray-800'}`}
+            className={`mt-2 w-full sm:w-auto sm:self-start px-8 py-3 rounded-lg font-semibold transition hover:cursor-pointer ${justAdded ? 'bg-green-600 text-white' : 'bg-gold text-midnight hover:bg-champagne'}`}
             onClick={() => {
               addItem({
                 id: product.id,
@@ -211,18 +211,18 @@ function ProductDetailPage() {
             {product.reviews.map((review) => (
               <li
                 key={review.id}
-                className="block m-0 border rounded-lg bg-white p-4 shadow-sm"
+                className="block m-0 border rounded-lg bg-deep-slate p-4 shadow-sm"
               >
-                <p className="text-sm text-yellow-600 mb-1">
+                <p className="text-sm text-gold mb-1">
                   {'★'.repeat(review.rating)}
                   {'☆'.repeat(5 - review.rating)}
                 </p>
-                <p className="text-gray-700">{review.description}</p>
+                <p className="text-mist">{review.description}</p>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="text-gray-500">No reviews yet.</p>
+          <p className="text-mist">No reviews yet.</p>
         )}
       </section>
 
@@ -233,7 +233,7 @@ function ProductDetailPage() {
             {similarProducts.map((item) => (
               <li
                 key={item.id}
-                className="block m-0 border rounded-lg bg-white shadow-sm overflow-hidden transition hover:shadow-md"
+                className="block m-0 border rounded-lg bg-deep-slate shadow-sm overflow-hidden transition hover:shadow-md hover:border-gold"
               >
                 <Link
                   to="/product/$productId"
@@ -251,15 +251,15 @@ function ProductDetailPage() {
                     </h3>
                     {item.discountedPrice < item.price ? (
                       <div className="flex items-baseline gap-2">
-                        <span className="text-red-500 font-semibold">
+                        <span className="text-champagne font-semibold">
                           kr {item.discountedPrice.toFixed(2)},-
                         </span>
-                        <span className="text-gray-500 line-through text-xs">
+                        <span className="text-mist/70 line-through text-xs">
                           kr {item.price.toFixed(2)},-
                         </span>
                       </div>
                     ) : (
-                      <span className="font-semibold">
+                      <span className="font-semibold text-porcelain">
                         kr {item.price.toFixed(2)},-
                       </span>
                     )}
