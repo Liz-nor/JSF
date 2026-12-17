@@ -7,6 +7,8 @@
 
 An online shop built with React, TypeScript and Tailwind CSS as my course assignment for JavaScript Frameworks at Noroff. Product data comes from the [Noroff Online Shop API](https://v2.api.noroff.dev/online-shop).
 
+![Front page of Nori](./src/assets/Nori.png)
+
 ## Features
 
 - Browse all products in a clean grid with pagination
