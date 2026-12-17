@@ -21,16 +21,16 @@ An online shop built with React, TypeScript and Tailwind CSS as my course assign
 
 ## Tech stack
 
-| Area      | Tools                                  |
-| --------- | -------------------------------------- |
-| Framework | React 19, TypeScript                   |
-| Build     | Vite                                   |
-| Styling   | Tailwind CSS 4                         |
-| Routing   | TanStack Router                        |
-| State     | Zustand (cart, favorites, toasts)      |
-| Icons     | lucide-react, hamburger-react          |
-| Testing   | Vitest, React Testing Library          |
-| Linting   | ESLint                                 |
+| Area      | Tools                             |
+| --------- | --------------------------------- |
+| Framework | React 19, TypeScript              |
+| Build     | Vite                              |
+| Styling   | Tailwind CSS 4                    |
+| Routing   | TanStack Router                   |
+| State     | Zustand (cart, favorites, toasts) |
+| Icons     | lucide-react, hamburger-react     |
+| Testing   | Vitest, React Testing Library     |
+| Linting   | ESLint                            |
 
 ---
 
@@ -66,44 +66,27 @@ You need [Node.js](https://nodejs.org/) installed.
 
 ### Available scripts
 
-| Command                 | What it does                         |
-| ----------------------- | ------------------------------------ |
-| `npm run dev`           | Starts the development server        |
+| Command                 | What it does                          |
+| ----------------------- | ------------------------------------- |
+| `npm run dev`           | Starts the development server         |
 | `npm run build`         | Type-checks and builds for production |
-| `npm run preview`       | Previews the production build        |
-| `npm run lint`          | Runs ESLint                          |
-| `npm test`              | Runs the tests with Vitest           |
+| `npm run preview`       | Previews the production build         |
+| `npm run lint`          | Runs ESLint                           |
+| `npm test`              | Runs the tests with Vitest            |
 | `npm run test:coverage` | Runs the tests with a coverage report |
-
-## 🗂️ Project structure
-
-```
-src/
-├── api/          # Fetching products from the Noroff API
-├── assets/       # Images
-├── components/   # Reusable UI (Header, Footer, Cart, Search, Toast, ...)
-├── pages/        # Home, Product detail, Cart, Checkout success, Contact, About, 404
-├── store/        # Zustand stores for cart, favorites and toasts
-├── router.tsx    # Routes
-└── main.tsx      # App entry point
-```
 
 ## 🧭 Pages
 
-| Route                  | Page                     |
-| ---------------------- | ------------------------ |
-| `/`                    | Home – all products      |
-| `/product/:productId`  | Product details          |
-| `/cart`                | Cart                     |
-| `/checkoutSuccess`     | Order confirmation       |
-| `/contact`             | Contact form             |
-| `/about`               | About                    |
+| Route                 | Page                |
+| --------------------- | ------------------- |
+| `/`                   | Home – all products |
+| `/product/:productId` | Product details     |
+| `/cart`               | Cart                |
+| `/checkoutSuccess`    | Order confirmation  |
+| `/contact`            | Contact form        |
+| `/about`              | About               |
 
 ---
-
-## License
-
-MIT
 
 ## Contact
 

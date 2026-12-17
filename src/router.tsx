@@ -1,13 +1,16 @@
 import HomePage from './pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import { RootRoute, Route } from '@tanstack/react-router';
+import { RootRoute, Route, lazyRouteComponent } from '@tanstack/react-router';
 import App from './App';
-import ContactPage from './pages/ContactPage';
-import ProductDetailPage from './pages/ProductDetailPage';
-import CartPage from './pages/CartPage';
-import CheckoutSuccessPage from './pages/CheckoutSuccessPage';
-import NotFoundPage from './pages/NotFoundPage';
 import { ErrorMessage } from './components/StatusMessage';
+
+// Pages other than the home page are loaded only when visited,
+// so their code is not downloaded on the first page load.
+const AboutPage = lazyRouteComponent(() => import('./pages/AboutPage'));
+const ContactPage = lazyRouteComponent(() => import('./pages/ContactPage'));
+const ProductDetailPage = lazyRouteComponent(() => import('./pages/ProductDetailPage'));
+const CartPage = lazyRouteComponent(() => import('./pages/CartPage'));
+const CheckoutSuccessPage = lazyRouteComponent(() => import('./pages/CheckoutSuccessPage'));
+const NotFoundPage = lazyRouteComponent(() => import('./pages/NotFoundPage'));
 
 const rootRoute = new RootRoute({
   component: App,
