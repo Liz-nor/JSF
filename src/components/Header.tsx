@@ -16,7 +16,7 @@ function Header() {
         >
           Novi
         </h1>
-        <p className="font-cursive mb-2 font-medium text-gold">
+        <p className="font-cursive mb-2 text-lg text-gold">
           Find something you love!
         </p>
       </div>
