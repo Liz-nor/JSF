@@ -1,4 +1,4 @@
-# JavaScript Frameworks – Online Shop
+# Nori
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-blue)
 ![React](https://img.shields.io/badge/React-blue)
