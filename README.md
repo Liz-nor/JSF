@@ -1,10 +1,5 @@
 # Nori
 
-![TypeScript](https://img.shields.io/badge/TypeScript-blue)
-![React](https://img.shields.io/badge/React-blue)
-![Tailwind](https://img.shields.io/badge/Tailwind-purple)
-![Vite](https://img.shields.io/badge/Vite-yellow)
-
 An online shop built with React, TypeScript and Tailwind CSS as my course assignment for JavaScript Frameworks at Noroff. Product data comes from the [Noroff Online Shop API](https://v2.api.noroff.dev/online-shop).
 
 ![Front page of Nori](./src/assets/Nori.png)
